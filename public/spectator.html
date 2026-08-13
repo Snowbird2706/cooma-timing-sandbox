@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Run - Mt Gladstone Hillclimb</title>
+
+  <!-- Google Fonts required by the new header -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Root-relative CSS -->
+  <link rel="stylesheet" href="/css/style.css?v=1.0.2">
+  <link rel="stylesheet" href="/css/shared.css?v=1.0.2">
+  <link rel="stylesheet" href="/css/nav.css?v=1.0.2">
+  <link rel="stylesheet" href="/css/spectator.css?v=1.0.2">
+
+  <!-- Firebase Compatibility SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- JS Logic -->
+  <script src="/js/firebase-config.js?v=1.0.2" defer></script>
+  <script src="/js/spectator.js?v=1.0.2" defer></script>
+</head>
+<body>
+
+  <!-- Spectator Standardized Header Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-logo">
+        <span class="live-dot"></span>
+        <span class="brand-title">MT GLADSTONE HILLCLIMB</span>
+      </div>
+
+      <nav class="page-switcher" id="pageSwitcher">
+        <a href="index.html" class="nav-tab">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Live Timing
+        </a>
+        <a href="spectator.html" class="nav-tab active">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          Active Run
+        </a>
+        <a href="history.html" class="nav-tab">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6zm0 0v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9"/>
+            <path d="M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2z"/>
+          </svg>
+          Results & Records
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Active Driver Telemetry Display -->
+  <main class="spectator-container">
+
+    <!-- Active Driver Header Card -->
+    <div class="driver-card">
+      <div class="driver-number-badge" id="car-number">--</div>
+      <div class="driver-details">
+        <h1 class="driver-name" id="driver-name">Awaiting Active Car...</h1>
+        <div class="driver-vehicle" id="driver-vehicle">----</div>
+        <div class="driver-meta">
+          <span class="meta-badge class-badge" id="driver-class">CLASS --</span>
+          <span class="meta-badge club-badge" id="driver-club">CLUB --</span>
+        </div>
+      </div>
+      <div class="pb-box">
+        <div class="pb-label">PREVIOUS BEST</div>
+        <div class="pb-value" id="previous-best">--:--.--</div>
+      </div>
+    </div>
+
+    <!-- Telemetry Cards Grid -->
+    <div class="telemetry-grid">
+      
+      <!-- Split 1 -->
+      <div class="telemetry-card" id="card-split1">
+        <div class="card-title">SECTOR 1 / SPLIT</div>
+        <div class="card-value" id="split-1">--.--</div>
+        <div class="status-indicator" id="badge-split1">PENDING</div>
+      </div>
+
+      <!-- Speed Trap (Radar) -->
+      <div class="telemetry-card speed-card" id="card-speed">
+        <div class="card-title">SPEED TRAP</div>
+        <div class="card-value speed-value" id="radar-speed">---.-</div>
+        <div class="speed-unit">KM/H</div>
+      </div>
+
+      <!-- Finish Time -->
+      <div class="telemetry-card main-finish" id="card-finish">
+        <div class="card-title">FINAL RUN TIME</div>
+        <div class="card-value" id="finish-time">--.--</div>
+        <div class="status-indicator" id="badge-finish">IN PROGRESS</div>
+      </div>
+
+    </div>
+
+    <!-- Motorsport Legend Footer -->
+    <div class="color-legend">
+      <span class="legend-item"><span class="dot dot-pb"></span> Personal Best (PB)</span>
+      <span class="legend-item"><span class="dot dot-ftd"></span> Fastest of Day (FTD)</span>
+    </div>
+
+  </main>
+
+  <!-- Inside spectator.html before </body> -->
+  <script src="/js/sim.js?v=1.0.3" defer></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      
+      // Check if ?sim=true is in the URL
+      if (urlParams.get('sim') === 'true') {
+        // Create a floating toggle button
+        const simButton = document.createElement('button');
+        simButton.id = 'sim-toggle-btn';
+        simButton.innerHTML = '▶️ Start Test Sim';
+        simButton.style.cssText = `
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          z-index: 9999;
+          background: #007bff;
+          color: white;
+          border: none;
+          padding: 12px 20px;
+          font-weight: bold;
+          border-radius: 8px;
+          cursor: pointer;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        `;
+
+        let active = false;
+        simButton.onclick = () => {
+          active = !active;
+          if (active) {
+            simButton.innerHTML = '⏹️ Stop Test Sim';
+            simButton.style.background = '#dc3545';
+            window.startLiveSimulation();
+          } else {
+            simButton.innerHTML = '▶️ Start Test Sim';
+            simButton.style.background = '#007bff';
+            window.stopLiveSimulation();
+          }
+        };
+
+        document.body.appendChild(simButton);
+      }
+    });
+  </script>
+
+</body>
+</html>

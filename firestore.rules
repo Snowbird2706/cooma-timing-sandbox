@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- 1. NEW: F1 LIVE TIMING ---
+    // This allows the public website to read the live timing without logging in
+    match /live_timing/{document=**} {
+      allow read: if true;
+      allow write: if false; // Only Admin (Python script) can write
+    }
+
+  
+    // Allow public read and write access to the test collection for timing sandbox testing
+    match /test_live_timing/{document=**} {
+      allow read, write: if true;
+    }
+
+  
+  // 2. Events Archive (Direct documents and nested subcollections)
+    match /events_archive/{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 3. Collection Group Queries (REQUIRED for searching driver runs across events)
+    // Replace 'runs' or 'results' with your exact subcollection name if applicable
+    match /{path=**}/runs/{runDoc} {
+      allow read: if true;
+    }
+
+    // 4. Global Records
+    match /records/{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Allow public read and write access to live event stream
+    match /live_event/{document=**} {
+      allow read, write: if true;
+    }
+    
+    // Allow public read for past event results
+    match /archived_events/{document=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+   
+
+  }
+}

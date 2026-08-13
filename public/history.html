@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results and Records - Mt Gladstone Hillclimb</title>
+
+    <!-- Google Fonts required by the standardized header -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
+</head>
+<body>
+
+  <!-- Spectator Standardized Header Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-logo">
+        <span class="live-dot"></span>
+        <span class="brand-title">MT GLADSTONE HILLCLIMB</span>
+      </div>
+
+      <nav class="page-switcher" id="pageSwitcher">
+        <a href="index.html" class="nav-tab">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Live Timing
+        </a>
+        <a href="spectator.html" class="nav-tab">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          Active Run
+        </a>
+        <a href="history.html" class="nav-tab active">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6zm0 0v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9"/>
+            <path d="M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2z"/>
+          </svg>
+          Results & Records
+        </a>
+      </nav>
+    </div>
+  </header>   
+
+    <div class="container">
+        <header>
+            <h2>🏁 HISTORICAL TIMING PORTAL</h2>
+            <p>Telemetry & Trackside Data Archive Sandbox</p>
+        </header>
+        
+      <!-- CENTERED SELECTOR WITH FAR-RIGHT ACTIONS ROW -->
+      <div class="control-action-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin: 20px 0 24px 0; position: relative;">
+          
+          <!-- Left balancing anchor (keeps the center dropdown perfectly true) -->
+          <div style="flex: 1; display: flex; justify-content: flex-start;" class="row-left-spacer"></div>
+
+          <!-- Center Dropdown Wrapper -->
+          <div id="event-select-wrapper" style="flex: 1; max-width: 320px; text-align: center;">
+              <select id="event-select" style="width: 100%; padding: 12px 16px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 0.95rem; outline: none; text-align-last: center;">
+                  <option value="">-- Choose Event --</option>
+              </select>
+          </div>
+          
+          <!-- Far Right Records Button -->
+          <div style="flex: 1; display: flex; justify-content: flex-end;">
+              <button id="records-toggle-btn" style="padding: 12px 20px; background: #28a745; border: none; border-radius: 8px; color: #fff; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 8px; white-space: nowrap; transition: background 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+                  🏆 View Track Records
+              </button>
+          </div>
+      </div>
+    
+      <!-- DYNAMIC HISTORICAL SEARCH BAR -->
+      <div class="search-section" style="margin: 24px 0; padding: 16px; background: var(--bg-card); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.05);">
+          <label for="global-driver-search" style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main);">Historical Driver Lookup</label>
+          <div style="display: flex; gap: 12px;">
+              <input 
+                  type="text" 
+                  id="global-driver-search" 
+                  placeholder="Type driver name (e.g., John Doe)..." 
+                  style="flex: 1; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 1rem;"
+              />
+              <button id="search-btn" style="padding: 12px 24px; background: #007bff; border: none; border-radius: 8px; color: #fff; font-weight: 600; cursor: pointer;">Search History</button>
+          </div>
+      </div>
+
+      <!-- DEDICATED HISTORY ROOT -->
+      <div id="history-search-results"></div>    
+
+      <!-- Dynamic Dashboard Container -->
+      <div class="leaderboard-grid" id="leaderboard-root"></div>
+    </div>
+
+    <script type="module" src="js/history.js"></script>
+</body>
+</html>
